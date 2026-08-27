@@ -793,7 +793,9 @@ class _LessonVideoPlayerState extends State<LessonVideoPlayer> {
           mainAxisSize: MainAxisSize.min,
           children: [
             AspectRatio(
-              aspectRatio: controller.value.aspectRatio,
+              aspectRatio: (controller.value.isInitialized && controller.value.aspectRatio > 0)
+                  ? controller.value.aspectRatio
+                  : (16 / 9),
               child: VideoPlayer(controller),
             ),
             Container(

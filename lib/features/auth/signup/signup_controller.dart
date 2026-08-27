@@ -121,8 +121,8 @@ class SignupController extends GetxController {
           body: body,
         );
 
-        Get.snackbar('Success', 'Registration successful');
-        AppRouter.router.push('${AppRoutes.otp}?email=${emailController.text}');
+        Get.snackbar('Success', 'Registration successful. Please log in.');
+        AppRouter.router.go(AppRoutes.login);
       } catch (e) {
         Get.snackbar('Error', 'Signup failed. Please try again.');
       } finally {
