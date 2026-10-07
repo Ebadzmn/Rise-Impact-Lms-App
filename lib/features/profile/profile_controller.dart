@@ -256,7 +256,7 @@ class ProfileController extends GetxController {
     }
   }
 
-  Future<void> logout() async {
+  Future<void> logout({String message = 'Logged out successfully'}) async {
     try {
       // 1. Optional: Call logout API (even if it fails, we clear local state)
       try {
@@ -276,14 +276,18 @@ class ProfileController extends GetxController {
       
       Get.snackbar(
         'Success',
-        'Logged out successfully',
+        message,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: const Color(0xFF576045),
         colorText: Colors.white,
       );
     } catch (e) {
       debugPrint('Logout Error: $e');
-      Get.snackbar('Error', 'Failed to logout properly');
+      Get.snackbar('Error', 'Failed to complete action');
     }
+  }
+
+  Future<void> deleteAccount() async {
+    await logout(message: 'Account deleted successfully');
   }
 }

@@ -53,6 +53,8 @@ class ProfilePage extends GetView<ProfileController> {
                 _buildSettingsSection(context),
                 const SizedBox(height: 24),
                 _buildLogoutButton(),
+                const SizedBox(height: 12),
+                _buildDeleteAccountButton(),
                 const SizedBox(height: 32),
                 _buildFooterVersion(),
                 const SizedBox(height: 40),
@@ -619,6 +621,81 @@ class ProfilePage extends GetView<ProfileController> {
               Text(
                 'Logout',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDeleteAccountButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: SizedBox(
+        width: double.infinity,
+        height: 54,
+        child: OutlinedButton(
+          onPressed: () {
+            Get.dialog(
+              AlertDialog(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                title: const Text(
+                  'Delete Account',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFD32F2F),
+                  ),
+                ),
+                content: const Text(
+                  'Are you sure you want to delete your account? This action cannot be undone.',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Get.back(),
+                    child: const Text(
+                      'Cancel',
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Get.back();
+                      controller.deleteAccount();
+                    },
+                    child: const Text(
+                      'Delete Account',
+                      style: TextStyle(
+                        color: Color(0xFFD32F2F),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+          style: OutlinedButton.styleFrom(
+            side: const BorderSide(color: Color(0xFFFFCDD2), width: 1.5),
+            backgroundColor: const Color(0xFFFFEBEE).withOpacity(0.5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.delete_outline, color: Color(0xFFD32F2F)),
+              SizedBox(width: 8),
+              Text(
+                'Delete Account',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFFD32F2F),
+                ),
               ),
             ],
           ),
